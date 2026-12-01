@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf5">
+  <meta name="description" content="A friendly offline-first voice ledger for everyday money.">
+  <title>VoiceLedger AI — Your money, in your words</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="paper-doodle doodle-one" aria-hidden="true">✳</div>
+  <div class="paper-doodle doodle-two" aria-hidden="true">〰</div>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="VoiceLedger AI home">
+      <span class="brand-mark" aria-hidden="true">₹</span>
+      <span>voiceledger<span class="brand-ai">.ai</span></span>
+    </a>
+    <div class="engine-badge"><span class="pulse-dot"></span><span>Local Voice Engine Ready <b>(No API Key Required)</b></span></div>
+    <button class="icon-button help-button" id="helpButton" aria-label="How it works">?</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="sparkle">✦</span> YOUR FRIENDLY MONEY SIDEKICK</p>
+        <h1>Your money story,<br><span>told your way.</span></h1>
+        <p class="hero-subtitle">Speak it, type it, or let Wispr Flow do the talking. Your ledger stays right here with you.</p>
+        <div class="hero-art-note"><span class="scribble-arrow">↘</span> Say it naturally. We’ll keep the numbers tidy.</div>
+      </div>
+      <div class="hero-art" aria-label="A smiling student records a money note">
+        <span class="art-spark art-spark-a">✦</span><span class="art-spark art-spark-b">₹</span>
+        <svg viewBox="0 0 360 270" role="img" aria-labelledby="studentTitle">
+          <title id="studentTitle">Smiling student wearing headphones with floating rupee coins</title>
+          <ellipse cx="187" cy="239" rx="125" ry="15" fill="#18181b" opacity=".12"/>
+          <path d="M92 235c7-49 32-77 85-77 53 0 79 26 89 77" fill="#7dd3fc" stroke="#18181b" stroke-width="5"/>
+          <path d="M120 226c19-20 34-28 57-28s43 11 62 28v13H120z" fill="#c4b5fd" stroke="#18181b" stroke-width="4"/>
+          <path d="M139 87c0-35 22-57 53-57 32 0 54 22 54 58v45c0 41-24 67-55 67-30 0-52-28-52-66z" fill="#f3bd91" stroke="#18181b" stroke-width="5"/>
+          <path d="M132 100c-6-44 17-78 59-78 39 0 67 25 61 74-11-7-21-19-24-33-18 17-49 24-89 17z" fill="#3b2b28" stroke="#18181b" stroke-width="5"/>
+          <path d="M131 83c-23-4-26 13-25 34 1 17 10 26 24 22m129-56c23-4 26 13 25 34-1 17-10 26-24 22" fill="#fb7185" stroke="#18181b" stroke-width="6"/>
+          <path d="M117 103c0-35 19-64 75-64s73 27 73 64" fill="none" stroke="#18181b" stroke-width="8"/>
+          <circle cx="170" cy="117" r="4" fill="#18181b"/><circle cx="214" cy="117" r="4" fill="#18181b"/>
+          <path d="M177 139q15 16 31 0" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M153 171l38 20 34-20" fill="#fffdf5" stroke="#18181b" stroke-width="4"/>
+          <circle cx="77" cy="79" r="25" fill="#fde047" stroke="#18181b" stroke-width="4"/><text x="68" y="88" font-size="25" font-weight="800" fill="#18181b">₹</text>
+          <circle cx="292" cy="105" r="19" fill="#6ee7b7" stroke="#18181b" stroke-width="4"/><text x="285" y="112" font-size="19" font-weight="800" fill="#18181b">₹</text>
+          <path d="M34 157q10-12 20 0t20 0m-6 14q10-12 20 0t20 0" fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+          <path d="M286 177l12-18 12 18 12-18 12 18" fill="none" stroke="#18181b" stroke-width="4"/>
+        </svg>
+        <div class="speech-bubble">“Lunch was ₹180!”</div>
+      </div>
+    </section>
+
+    <section class="voice-card ink-card" aria-labelledby="voiceTitle">
+      <div class="voice-header">
+        <div>
+          <span class="section-kicker">QUICK VOICE / WISPR FLOW</span>
+          <h2 id="voiceTitle">Tell your ledger what happened</h2>
+        </div>
+        <div class="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <form id="voiceForm" class="voice-form">
+        <label class="sr-only" for="voiceInput">Describe a transaction</label>
+        <input id="voiceInput" name="text" autocomplete="off" placeholder="Try “I spent 180 rupees on lunch”..." maxlength="500">
+        <button class="mic-button" id="micButton" type="button" aria-label="Start voice dictation" title="Use browser voice typing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg>
+        </button>
+        <button class="primary-button" type="submit"><span>Add to my story</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="voice-options">
+        <span class="tip-label">Try a line:</span>
+        <button class="sample-chip" data-sample="Spent ₹180 on lunch">Spent ₹180 on lunch</button>
+        <button class="sample-chip" data-sample="Received ₹5000 freelance">Received ₹5000 freelance</button>
+        <button class="sample-chip" data-sample="Paid ₹750 electricity">Paid ₹750 electricity</button>
+        <button class="sample-chip" data-sample="Bought groceries ₹420">Bought groceries ₹420</button>
+        <label class="speak-toggle"><input type="checkbox" id="speakToggle"> Read confirmations aloud</label>
+      </div>
+      <div id="parsePreview" class="parse-preview" aria-live="polite"></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">YOUR MONEY AT A GLANCE</p><h2>The big picture</h2></div>
+      <span class="date-stamp" id="todayStamp"></span>
+    </section>
+    <section class="kpi-grid" aria-label="Money summary">
+      <article class="kpi-card balance-card">
+        <div class="kpi-top"><span>Total balance</span><span class="kpi-icon">✿</span></div>
+        <strong id="balanceValue">₹0</strong><small>What’s yours to work with</small>
+        <svg class="kpi-doodle" viewBox="0 0 100 48" aria-hidden="true"><path d="M3 40q12-25 24 0t24 0 24 0 22-24" fill="none" stroke="#18181b" stroke-width="4"/><path d="M83 11l14 5-10 10" fill="none" stroke="#18181b" stroke-width="4"/></svg>
+      </article>
+      <article class="kpi-card income-card">
+        <div class="kpi-top"><span>Total income</span><span class="kpi-icon">↗</span></div>
+        <strong id="incomeValue">₹0</strong><small>Good things coming in</small>
+        <svg class="coin-illustration" viewBox="0 0 80 70" role="img" aria-label="Happy rupee coin"><circle cx="39" cy="36" r="29" fill="#fde047" stroke="#18181b" stroke-width="4"/><circle cx="39" cy="36" r="21" fill="none" stroke="#18181b" stroke-width="2"/><text x="29" y="45" font-size="27" font-weight="800" fill="#18181b">₹</text><path d="M68 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#fb7185" stroke="#18181b" stroke-width="2"/></svg>
+      </article>
+      <article class="kpi-card expense-card">
+        <div class="kpi-top"><span>Total expenses</span><span class="kpi-icon">↘</span></div>
+        <strong id="expenseValue">₹0</strong><small>Out there doing its thing</small>
+        <svg class="piggy" viewBox="0 0 100 70" role="img" aria-label="Happy pink piggy bank"><path d="M18 45c-5-23 11-35 38-35 22 0 34 10 36 27l8 9-12 5c-7 11-17 14-34 14H35l-9 5-8-4 2-10c-5-3-8-7-10-12z" fill="#fb7185" stroke="#18181b" stroke-width="4"/><path d="M29 12l3-10 16 8m25 1 12-9 4 17" fill="#fb7185" stroke="#18181b" stroke-width="4"/><circle cx="67" cy="34" r="3" fill="#18181b"/><ellipse cx="90" cy="43" rx="8" ry="6" fill="#fda4af" stroke="#18181b" stroke-width="3"/><path d="M48 13v-5m0 0h13" stroke="#18181b" stroke-width="4"/><path d="M39 64v5m28-5v5" stroke="#18181b" stroke-width="5" stroke-linecap="round"/></svg>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="chart-card ink-card">
+        <div class="card-heading"><div><span class="section-kicker">WHERE IT GOES</span><h3>Category breakdown</h3></div>
+          <svg class="card-character shopkeeper-art" viewBox="0 0 76 64" role="img" aria-label="Friendly shopkeeper holding a rupee coin">
+            <path d="M9 49h58v11H9z" fill="#fde047" stroke="#18181b" stroke-width="3"/>
+            <path d="M17 25h42v25H17z" fill="#fb7185" stroke="#18181b" stroke-width="3"/>
+            <path d="M26 27c0-14 6-21 13-21s13 7 13 21v9c0 11-6 17-13 17s-13-6-13-17z" fill="#f3bd91" stroke="#18181b" stroke-width="3"/>
+            <path d="M24 24 27 9l8 5 5-9 7 9 8-5 1 17-7-6-8 4-9-4z" fill="#7dd3fc" stroke="#18181b" stroke-width="3"/>
+            <circle cx="34" cy="29" r="1.8" fill="#18181b"/><circle cx="45" cy="29" r="1.8" fill="#18181b"/>
+            <path d="M35 37q4 5 9 0" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="64" cy="16" r="9" fill="#6ee7b7" stroke="#18181b" stroke-width="2.5"/><text x="60.5" y="20" font-size="10" font-weight="800" fill="#18181b">₹</text>
+          </svg>
+        </div>
+        <div class="chart-wrap"><canvas id="categoryChart" aria-label="Spending by category chart"></canvas><div class="empty-chart" id="categoryEmpty">Your story is just beginning.<br>Add a transaction to see the picture!</div></div>
+      </article>
+      <article class="chart-card ink-card">
+        <div class="card-heading"><div><span class="section-kicker">OVER THE MONTHS</span><h3>In & out, over time</h3></div>
+          <div class="trend-heading-art">
+            <svg class="card-character freelancer-art" viewBox="0 0 76 64" role="img" aria-label="Young freelancer working on a laptop">
+              <path d="M12 53h52l5 6H7z" fill="#c4b5fd" stroke="#18181b" stroke-width="3"/>
+              <path d="M19 30h39v23H19z" fill="#7dd3fc" stroke="#18181b" stroke-width="3"/>
+              <path d="m25 53 6-10h16l6 10" fill="#fffdf5" stroke="#18181b" stroke-width="2.5"/>
+              <path d="M26 28c0-14 5-21 13-21s13 7 13 21v8c0 11-6 17-13 17s-13-6-13-17z" fill="#bd845f" stroke="#18181b" stroke-width="3"/>
+              <path d="M24 26c0-14 5-23 16-23 9 0 15 7 14 19l-7-7-8 4-8-4z" fill="#3b2b28" stroke="#18181b" stroke-width="3"/>
+              <circle cx="34" cy="30" r="1.8" fill="#18181b"/><circle cx="45" cy="30" r="1.8" fill="#18181b"/>
+              <path d="M35 38q4 5 9 0" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="m62 9 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fde047" stroke="#18181b" stroke-width="2"/>
+            </svg>
+            <span class="legend"><i class="income-swatch"></i>In <i class="expense-swatch"></i>Out</span>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="trendChart" aria-label="Monthly income and expense chart"></canvas><div class="empty-chart" id="trendEmpty">The chart fills in as your<br>ledger grows. You’ve got this!</div></div>
+      </article>
+    </section>
+
+    <section class="ledger-card ink-card">
+      <div class="ledger-header">
+        <div><span class="section-kicker">THE EVERYDAY DETAILS</span><h2>Your ledger</h2></div>
+        <div class="ledger-filters">
+          <label class="sr-only" for="typeFilter">Filter transactions</label>
+          <select id="typeFilter"><option value="">All adventures</option><option value="income">Money in</option><option value="expense">Money out</option></select>
+          <button class="text-button" id="refreshButton">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">What happened</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col" class="amount-col">Amount</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="transactionRows"><tr><td class="loading-row" colspan="5">Gathering your money story…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="ledger-footer"><span id="transactionCount">0 moments captured</span><span class="privacy-note">🔒 Kept on your device</span></div>
+    </section>
+    <footer><span>Made for real life, one little note at a time.</span><span class="footer-star">✳</span><span>VoiceLedger AI · Offline-first by design</span></footer>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-head"><div><span class="section-kicker">MAKE IT RIGHT</span><h2>Edit transaction</h2></div><button class="icon-button" aria-label="Close dialog">×</button></div>
+      <input type="hidden" id="editId">
+      <label>Amount (₹)<input id="editAmount" type="number" step="0.01" min="0.01" required></label>
+      <label>Type<select id="editType"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+      <label>Category<input id="editCategory" maxlength="80" required></label>
+      <label>Description<input id="editDescription" maxlength="240" required></label>
+      <label>Date<input id="editDate" type="date" required></label>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Never mind</button><button class="primary-button" id="saveEdit" type="submit" value="default">Save changes</button></div>
+    </form>
+  </dialog>
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
